@@ -1,26 +1,68 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 10px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Theme tokens (light / dark / gray) */
+:root,
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --fg: #0a0a0a;
+  --card: #ffffff;
+  --border: rgba(0, 0, 0, 0.08);
+  --muted: rgba(0, 0, 0, 0.06);
+  --muted-fg: rgba(0, 0, 0, 0.55);
+  --primary: #0a0a0a;
+  --primary-fg: #ffffff;
+  --ring: rgba(0, 0, 0, 0.18);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html[data-theme="dark"] {
+  --bg: #0b0f17;
+  --fg: #e7eaf0;
+  --card: #0f1624;
+  --border: rgba(255, 255, 255, 0.10);
+  --muted: rgba(255, 255, 255, 0.06);
+  --muted-fg: rgba(255, 255, 255, 0.60);
+  --primary: #e7eaf0;
+  --primary-fg: #0b0f17;
+  --ring: rgba(255, 255, 255, 0.20);
+}
+
+html[data-theme="gray"] {
+  --bg: #0f1115;
+  --fg: #e9edf5;
+  --card: #141821;
+  --border: rgba(255, 255, 255, 0.10);
+  --muted: rgba(255, 255, 255, 0.06);
+  --muted-fg: rgba(255, 255, 255, 0.62);
+  --primary: #e9edf5;
+  --primary-fg: #0f1115;
+  --ring: rgba(255, 255, 255, 0.22);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  html[data-theme="dark"],
+  html[data-theme="gray"] {
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system,
+      "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji",
+      "Segoe UI Emoji";
+  }
+
+  * {
+    border-color: var(--border);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
