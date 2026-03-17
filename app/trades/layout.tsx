@@ -10,7 +10,7 @@ export default async function TradesLayout({
 }) {
   const user = await getCurrentUser();
   if (!user) redirect("/login");
-  const alerts = await getAlerts(user.id);
+  const alerts = await getAlerts();
   return (
     <AppShell title="Trades" alerts={alerts}>
       {children}

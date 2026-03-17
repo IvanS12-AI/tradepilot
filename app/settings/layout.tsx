@@ -10,7 +10,7 @@ export default async function SettingsLayout({
 }) {
   const user = await getCurrentUser();
   if (!user) redirect("/login");
-  const alerts = await getAlerts(user.id);
+  const alerts = await getAlerts();
   return (
     <AppShell title="Settings" alerts={alerts}>
       {children}

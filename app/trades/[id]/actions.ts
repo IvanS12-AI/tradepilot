@@ -69,6 +69,7 @@ export async function uploadScreenshotsAction(
       data: { publicUrl },
     } = supabase.storage.from(BUCKET).getPublicUrl(path);
 
+    // user_id is set automatically via Supabase RLS (auth.uid() default); do not pass from frontend.
     const { error: insertError } = await supabase.from("trade_screenshots").insert({
       trade_id: tradeId,
       url: publicUrl,

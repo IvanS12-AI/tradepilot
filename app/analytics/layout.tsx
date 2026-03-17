@@ -10,7 +10,7 @@ export default async function AnalyticsLayout({
 }) {
   const user = await getCurrentUser();
   if (!user) redirect("/login");
-  const alerts = await getAlerts(user.id);
+  const alerts = await getAlerts();
   return (
     <AppShell title="Analytics" alerts={alerts}>
       {children}

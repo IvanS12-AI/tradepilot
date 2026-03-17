@@ -1,5 +1,7 @@
 import { createServerSupabaseClient } from "@/lib/supabase/client";
 
+// Trades and strategies are restricted by RLS (auth.uid()); no manual user_id filtering.
+
 type Trade = {
   id: string;
   created_at: string;

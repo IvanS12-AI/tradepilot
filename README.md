@@ -25,6 +25,12 @@ Copy `.env.example` to `.env.local` and fill:
 
 Optional: `FINNHUB_API_KEY` — for live market news on the dashboard (get a free key at [finnhub.io](https://finnhub.io)). If unset, the Market News widget shows sample headlines.
 
+Optional: `NEWSAPI_KEY` — if set, the dashboard News Feed will use NewsAPI `top-headlines` (business).
+
+Optional: `FMP_API_KEY` — for live Economic Calendar events from Financial Modeling Prep. If unset, the calendar shows sample events.
+
+Optional: `OPENAI_API_KEY` — enables AI trade analysis on the Trade Replay page (`/trades/[id]`).
+
 ### Profiles table (run in Supabase SQL editor)
 
 ```sql

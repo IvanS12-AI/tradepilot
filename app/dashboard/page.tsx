@@ -1,9 +1,15 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { getDashboardData } from "@/lib/dashboard";
-import { getMarketNews } from "@/lib/market-news";
+import { getMarketNews } from "@/lib/news";
+import { getEconomicEvents } from "@/lib/calendar";
 import { EquityCurve } from "@/components/dashboard/equity-curve";
 import { AlertPanel } from "@/components/dashboard/alert-panel";
-import { MarketNews } from "@/components/dashboard/MarketNews";
+import { NewsFeed, NewsFeedSkeleton } from "@/components/dashboard/news-feed";
+import {
+  EconomicCalendar,
+  EconomicCalendarSkeleton,
+} from "@/components/dashboard/economic-calendar";
 
 function pct(v: number) {
   return `${Math.round(v * 100)}%`;
@@ -37,31 +43,27 @@ function formatDate(value: string) {
 }
 
 export default async function DashboardPage() {
-  const [dashboardData, marketNews] = await Promise.all([
-    getDashboardData(),
-    getMarketNews(5),
-  ]);
+  const dashboardData = await getDashboardData();
   const { metrics, equity, recentTrades, alerts } = dashboardData;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
-      <div className="space-y-6">
+    <div className="space-y-6">
         {alerts.length > 0 && (
           <AlertPanel alerts={alerts} />
         )}
 
         <div className="flex items-end justify-between gap-4">
-        <div>
-          <p className="text-sm text-mutedFg">Overview</p>
-          <h2 className="mt-1 text-lg font-semibold">Dashboard</h2>
+          <div>
+            <p className="text-sm text-mutedFg">Overview</p>
+            <h2 className="mt-1 text-lg font-semibold">Dashboard</h2>
+          </div>
+          <Link
+            href="/trades/new"
+            className="inline-flex h-9 items-center rounded-md bg-primary px-3.5 text-sm font-medium text-primaryFg hover:opacity-90"
+          >
+            Add trade
+          </Link>
         </div>
-        <Link
-          href="/trades/new"
-          className="inline-flex h-9 items-center rounded-md bg-primary px-3.5 text-sm font-medium text-primaryFg hover:opacity-90"
-        >
-          Add trade
-        </Link>
-      </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-xl border border-border bg-bg p-4">
@@ -95,6 +97,16 @@ export default async function DashboardPage() {
             {money(metrics.totalProfit)}
           </p>
         </div>
+      </div>
+
+      {/* Market context */}
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Suspense fallback={<NewsFeedSkeleton />}>
+          <NewsFeedSection />
+        </Suspense>
+        <Suspense fallback={<EconomicCalendarSkeleton />}>
+          <EconomicCalendarSection />
+        </Suspense>
       </div>
 
       <div className="rounded-xl border border-border bg-bg p-4">
@@ -160,12 +172,17 @@ export default async function DashboardPage() {
           ))
         )}
       </div>
-      </div>
-
-      <aside className="lg:order-2">
-        <MarketNews items={marketNews} />
-      </aside>
     </div>
   );
+}
+
+async function NewsFeedSection() {
+  const items = await getMarketNews();
+  return <NewsFeed items={items} />;
+}
+
+async function EconomicCalendarSection() {
+  const items = await getEconomicEvents();
+  return <EconomicCalendar items={items} />;
 }
 

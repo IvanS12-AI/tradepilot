@@ -3,6 +3,8 @@ import { getCurrentUser } from "@/lib/supabase/client";
 import { runAllChecks, getAlerts } from "@/lib/alerts";
 import type { AlertRow } from "@/lib/alerts";
 
+// Trades and alerts are restricted by RLS (auth.uid()); no manual user_id filtering.
+
 export type DashboardTrade = {
   id: string;
   created_at: string;
@@ -32,7 +34,7 @@ export async function getDashboardData(): Promise<{
   const user = await getCurrentUser();
 
   if (user) {
-    await runAllChecks(user.id);
+    await runAllChecks();
   }
 
   // Pull enough rows to compute metrics + curve quickly.
@@ -103,7 +105,7 @@ export async function getDashboardData(): Promise<{
     })
     .slice(0, 8);
 
-  const alerts = user ? await getAlerts(user.id) : [];
+  const alerts = user ? await getAlerts() : [];
 
   return {
     metrics: {

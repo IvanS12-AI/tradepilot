@@ -1,5 +1,8 @@
 import { createServerSupabaseClient } from "@/lib/supabase/client";
 
+// user_id is set automatically via Supabase RLS (auth.uid() default).
+// Do not pass user_id manually; RLS restricts all access to current user.
+
 export type StrategyRow = {
   id: string;
   name: string;
@@ -21,6 +24,7 @@ export async function listStrategies() {
   return (data ?? []) as StrategyRow[];
 }
 
+/** Create strategy for current user. user_id is set via RLS default (auth.uid()). */
 export async function createStrategy(input: {
   name: string;
   description: string | null;

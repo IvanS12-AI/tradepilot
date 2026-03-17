@@ -40,7 +40,7 @@ export async function createTradeAction(formData: FormData) {
   });
 
   const user = await getCurrentUser();
-  if (user) await runAllChecks(user.id);
+  if (user) await runAllChecks();
 
   redirect(`/trades/${id}`);
 }

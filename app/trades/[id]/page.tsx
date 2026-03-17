@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getTradeReplayData } from "@/lib/trade-replay";
 import { TradeReplayChart } from "@/components/trades/trade-replay-chart";
 import { ScreenshotUploadForm } from "@/components/trades/screenshot-upload-form";
+import { AiAnalysisCard } from "@/components/trades/ai-analysis";
 import Image from "next/image";
 
 function Row({
@@ -143,6 +144,23 @@ export default async function TradeDetailPage({
           <p className="mt-2 text-sm text-mutedFg">No psychology data for this trade.</p>
         )}
       </div>
+
+      {/* AI Analysis */}
+      <AiAnalysisCard
+        trade={{
+          pair: trade.pair,
+          entry: trade.entry_price ?? null,
+          exit: trade.exit_price ?? null,
+          sl: trade.stop_loss ?? null,
+          tp: trade.take_profit ?? null,
+          rr: trade.rr ?? null,
+          result: trade.profit_loss ?? null,
+          notes: trade.notes ?? null,
+          psychology: psychology
+            ? `Emotion: ${psychology.emotion ?? "—"}, Confidence: ${psychology.confidence ?? "—"}, Mistake: ${psychology.mistake ?? "—"}`
+            : null,
+        }}
+      />
 
       {/* Screenshots */}
       <div className="rounded-xl border border-border bg-bg p-4">

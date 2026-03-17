@@ -14,6 +14,6 @@ export async function markAlertReadAction(alertId: string) {
 export async function markAllAlertsReadAction() {
   const user = await getCurrentUser();
   if (!user) return;
-  await markAllAlertsRead(user.id);
+  await markAllAlertsRead();
   revalidatePath("/dashboard");
 }

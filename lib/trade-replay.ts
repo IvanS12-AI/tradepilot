@@ -1,5 +1,7 @@
 import { createServerSupabaseClient } from "@/lib/supabase/client";
 
+// Trades, psychology, and trade_screenshots are restricted by RLS (auth.uid()).
+
 export type TradeReplayTrade = {
   id: string;
   created_at: string;

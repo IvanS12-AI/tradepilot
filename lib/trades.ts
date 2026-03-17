@@ -1,5 +1,8 @@
 import { createServerSupabaseClient } from "@/lib/supabase/client";
 
+// user_id is set automatically via Supabase RLS (auth.uid() default).
+// Do not pass user_id manually; all selects are restricted by RLS.
+
 export type TradeRow = {
   id: string;
   created_at: string;
@@ -86,6 +89,7 @@ export type NewTradeInput = {
   notes: string | null;
 };
 
+/** Create trade for current user. user_id is set via RLS default (auth.uid()). */
 export async function createTrade(input: NewTradeInput) {
   const supabase = await createServerSupabaseClient();
   const { data, error } = await supabase
